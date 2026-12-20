@@ -8,7 +8,7 @@
 <meta name="description" content="Abdullah Al-Shehri — camera, lighting and editing in Jeddah. Work for flyadeal, Sarmad restaurant, Sakna cafe and the feature film Kaynouna.">
 <meta property="og:title" content="Abdullah Al-Shehri — Camera · Lighting · Editing">
 <meta property="og:description" content="Jeddah-based visual creator. Events, restaurants, cars and film set experience.">
-<meta property="og:image" content="https://drive.google.com/thumbnail?id=1vlkg9tikAM_gXgO5RXELf_nmRhebo-5U&sz=w1200">
+<meta property="og:image" content="https://abdullah-alshehri11.github.io/plane.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0f11'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff3b2f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -218,13 +218,13 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 <script>
 {
 const W=[
- {c:'Events',t:'flyadeal booth — Hajj Conference 2026',d:'Paid coverage of the flyadeal exhibition booth.',id:'1vlkg9tikAM_gXgO5RXELf_nmRhebo-5U',tag:'Client'},
+ {c:'Events',t:'flyadeal booth — Hajj Conference 2026',d:'Paid coverage of the flyadeal exhibition booth.',id:'1vlkg9tikAM_gXgO5RXELf_nmRhebo-5U',tag:'Client',img:'plane.jpg',pos:'68% 50%',r:16/9},
  {c:'Restaurants',t:'Sarmad Restaurant — Ad, cut A',d:'TikTok ad.',id:'1c_WgbofyxlB9c1OcDcsKxS1fC030PoHG',tag:'Client'},
  {c:'Restaurants',t:'Sarmad Restaurant — Ad, cut B',d:'Same footage, a different rhythm and style.',id:'1NCSCPmLxc2PE8_abkQ3fZszcHS9HWUlp',tag:'Client'},
- {c:'Cars',t:'Nissan Z',d:'Car film.',id:'1CGja2sa2ci1etlsbEGS6JVi17y1h4Qih'},
+ {c:'Cars',t:'Nissan Z',d:'Car film.',id:'1CGja2sa2ci1etlsbEGS6JVi17y1h4Qih',img:'nissan.jpg',pos:'50% 60%',r:9/16},
  {c:'Restaurants',t:'Sakna Cafe — TikTok ad',d:'20-second ad with my own voiceover.',id:'1Qdt04GDHV6tPG38uAcPoBQVsIeBxLA7H'},
  {c:'Cars',t:'BMW Z4',d:'Car film.',id:'1w9Q70pQownV1702YUWJQL2444Sj4V98H'},
- {c:'Events',t:'Green Lens — university initiative',d:'Event film for a campus sustainability initiative.',id:'1xXv9RfjX1ta1Hqm71B13-tMNv3y9DD_Y'},
+ {c:'Events',t:'Green Lens — university initiative',d:'Event film for a campus sustainability initiative.',id:'1xXv9RfjX1ta1Hqm71B13-tMNv3y9DD_Y',img:'green.jpg',pos:'50% 50%',r:16/9},
  {c:'Cars',t:'Ford F-150',d:'Car film.',id:'10AIA4ClS1cG-DH5mB6WrDjE4hrSetU1w'},
  {c:'Restaurants',t:'Sakna Cafe — Review',d:'Review-style video for the cafe.',id:'1wQ8_f0cqGnTLI8E-WLmDEpAP66ZnB1nz'},
  {c:'Cars',t:'Mercedes C200 — AMG 63 kit',d:'Car film.',id:'13bVbQATU9nRN2P54W7xSgtOh-kdzfO2V'},
@@ -233,17 +233,17 @@ const W=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const th=(id,w)=>'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w;
-const img=(id,w,alt)=>`<img src="${th(id,w)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">`;
+const img=(w0,w,alt)=>{const src=w0.img||th(w0.id,w);return `<img src="${src}" alt="${esc(alt)}" loading="lazy"${w0.pos?` style="object-position:${w0.pos}"`:''} onerror="this.remove()">`};
 
 const M=[0,3,1].map(i=>W[i]);
-document.getElementById('mosaic').innerHTML=M.map(w=>`<button class="tile" data-id="${w.id}">${img(w.id,900,w.t)}<span>${esc(w.t)}</span></button>`).join('');
+document.getElementById('mosaic').innerHTML=M.map(w=>`<button class="tile" data-id="${w.id}">${img(w,900,w.t)}<span>${esc(w.t)}</span></button>`).join('');
 
 const cats=['All','Events','Restaurants','Cars'];
 let cur='All';
 const F=document.getElementById('filters'),G=document.getElementById('grid');
 function draw(){
  F.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}${c==='All'?'':' · '+W.filter(w=>w.c===c).length}</button>`).join('');
- G.innerHTML=W.filter(w=>cur==='All'||w.c===cur).map(w=>`<button class="card" data-id="${w.id}"><div class="thumb">${img(w.id,700,w.t)}${w.tag?`<span class="tag">${esc(w.tag)}</span>`:''}<span class="play"></span></div><span class="t">${esc(w.t)}</span><span class="d">${esc(w.d)}</span></button>`).join('');
+ G.innerHTML=W.filter(w=>cur==='All'||w.c===cur).map(w=>`<button class="card" data-id="${w.id}"><div class="thumb">${img(w,700,w.t)}${w.tag?`<span class="tag">${esc(w.tag)}</span>`:''}<span class="play"></span></div><span class="t">${esc(w.t)}</span><span class="d">${esc(w.d)}</span></button>`).join('');
 }
 draw();
 F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;draw()});
@@ -252,7 +252,7 @@ const P=document.getElementById('player'),PF=document.getElementById('pframe');
 function open(id,el){
  const w=W.find(x=>x.id===id);if(!w)return;
  const im=el&&el.querySelector('img');
- const r=im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:9/16;
+ const r=w.r||(im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:9/16);
  const maxH=window.innerHeight*0.8,maxW=Math.min(window.innerWidth*0.94,1000);
  let h=Math.min(maxH,maxW/r),wd=h*r;
  PF.style.width=wd+'px';PF.style.height=h+'px';
